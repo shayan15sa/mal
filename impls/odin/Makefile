@@ -1,14 +1,15 @@
 ODIN ?= odin
 
-SOURCES = $(wildcard step[0-9A]_*.odin)
-BINS = $(SOURCES:.odin=)
+STEP_DIRS = $(wildcard src/step[0-9A]_*/)
+BINS = $(patsubst src/%/,%,$(STEP_DIRS))
 
 .PHONY: all clean dist
 
 all: $(BINS)
 
-step%: step%.odin Makefile
-	$(ODIN) build $< -file -out:$@ $(ODINFLAGS)
+.SECONDEXPANSION:
+step%: src/step% $$(wildcard src/step$$*/*.odin) Makefile
+	$(ODIN) build $< -out:$@ $(ODINFLAGS)
 
 dist: mal
 

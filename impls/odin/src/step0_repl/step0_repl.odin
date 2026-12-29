@@ -3,7 +3,6 @@ package main
 import "core:bufio"
 import "core:fmt"
 import "core:os"
-import "core:strings"
 import "core:io"
 
 read :: proc(r: ^bufio.Reader) -> (string, io.Error) {
