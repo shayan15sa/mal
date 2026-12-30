@@ -8,7 +8,7 @@ import "core:io"
 read :: proc(r: ^bufio.Reader) -> (MalType, io.Error) {
     line, err := bufio.reader_read_string(r, '\n')
     if err != nil {
-        return "", err
+        return MalSymbol(""), err
     }
     return read_str(line), nil
 }
