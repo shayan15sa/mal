@@ -51,9 +51,9 @@ read_list :: proc(r: ^Reader) -> MalType {
 }
 
 read_vector :: proc(r: ^Reader) -> MalType {
-    list := make(MalList)
+    vector := make(MalVector)
     for int(r.pos) < len(r.tokens) && r.tokens[r.pos] != "]" {
-        append(&list, read_form(r))
+        append(&vector, read_form(r))
     }
     if int(r.pos) >= len(r.tokens) {
         fmt.println("ERROR: expected ']', got end of input")
@@ -102,8 +102,9 @@ read_string :: proc(s_token: string) -> MalString {
             }
         }
     }
-    
-    return MalString(strings.to_string(b))
+
+    fmt.println("ERROR: expected '\"', got end of input")
+    return MalString("")
 }
 
 
