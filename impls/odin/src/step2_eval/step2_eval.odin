@@ -6,10 +6,8 @@ import "core:os"
 import "core:io"
 
 read :: proc(r: ^bufio.Reader) -> (MalType, io.Error) {
-    line, err := bufio.reader_read_string(r, '\n')
-    if err != nil {
-        return MalSymbol(""), err
-    }
+    line, more := read_line("user> ")
+    if !more do return MalSymbol(""), io.Error.EOF
     return read_str(line), nil
 }
 
@@ -73,12 +71,17 @@ main :: proc() {
     
     running := true
     
-    for running {
-        fmt.print("user> ")
+    repl: for running {
         line, err := read(&r)
-        if err != nil {
+        #partial switch err {
+        case .EOF:
+            break repl
+        case nil:
+            break
+        case:
             fmt.eprintln("ERROR: Reading line failed:\n", err)
         }
+        
         evaled, ok := eval(line, repl_env)
         if ok {
             print(evaled)
